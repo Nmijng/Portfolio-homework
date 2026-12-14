@@ -1,163 +1,1006 @@
-﻿<!doctype html>
-<!--
-  Portfolio home page.
-  It combines shared metadata and navigation with the introductory hero, featured
-  projects, a call-to-action section, and a reusable project dialog. js/main.js
-  supplies the interactive behaviour used by these elements.
--->
-<html lang="en">
-  <head>
-    <!-- Document metadata, shared stylesheet, icon library, and deferred shared behaviour. -->
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="description" content="Nghiêm Minh professional portfolio" />
-    <title>Portfolio | Nghiêm Minh</title>
-    <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-    <script src="js/main.js" defer></script>
-  </head>
-  <body>
-    <!-- Accessibility shortcut: keyboard users can jump directly to the main content. -->
-    <a class="skip" href="#main">Skip to content</a>
-    <header>
-      <!-- Shared site header: brand link, responsive navigation, and colour-theme switch. -->
-      <a class="brand" href="index.html">MN<span>.</span></a
-      ><button class="menu" aria-expanded="false">Menu</button>
-      <nav>
-        <a href="index.html">Home</a><a href="about.html">About</a
-        ><a href="work.html">Work</a><a href="journey.html">Journey</a
-        ><a href="notes.html">Gallery</a><a href="contact.html">Contact</a>
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Huỳnh Thị Nghiêm Minh — IT Student & Software Developer Portfolio. Full-stack PHP/MySQL, Python, and Modern Web projects." />
+  <title>Huỳnh Thị Nghiêm Minh — Software &amp; Web Developer Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --bg-elev: #111827;
+      --card: #161f31;
+      --card-hover: #1c273d;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-2: #8b5cf6;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --success: #10b981;
+      --shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+    }
+
+    html[data-theme="light"] {
+      --bg: #f8fafc;
+      --bg-elev: #ffffff;
+      --card: #ffffff;
+      --card-hover: #f1f5f9;
+      --border: rgba(15, 23, 42, 0.1);
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
+      --accent-2: #7c3aed;
+      --accent-soft: rgba(37, 99, 235, 0.1);
+      --shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      width: min(1140px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-bar {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 19px;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .icon-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.15s, background 0.15s, border-color 0.15s;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(59, 130, 246, 0.28);
+    }
+    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-outline {
+      background: var(--bg-elev);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn-outline:hover { border-color: var(--accent); }
+    .btn-sm { padding: 7px 12px; font-size: 12.5px; border-radius: 8px; }
+
+    /* Hero */
+    .hero {
+      padding: 76px 0 56px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    .status-pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.22);
+    }
+    .hero h1 {
+      font-size: clamp(32px, 4.8vw, 52px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #60a5fa, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-desc {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 590px;
+      margin-bottom: 28px;
+    }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 34px; }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+    .stat-num { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+    .stat-label { font-size: 12.5px; color: var(--muted); }
+
+    .hero-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .hero-avatar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .hero-avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 16px;
+      object-fit: cover;
+      border: 2px solid var(--accent);
+    }
+    .code-snippet {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      color: var(--muted);
+      overflow-x: auto;
+      line-height: 1.65;
+    }
+    .code-key { color: #60a5fa; }
+    .code-str { color: #34d399; }
+
+    /* Sections */
+    section.block { padding: 64px 0; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .section-title {
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    /* Filter Tabs */
+    .filter-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-tab {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .filter-tab:hover { color: var(--text); border-color: var(--accent); }
+    .filter-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* Project Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 22px;
+    }
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(59, 130, 246, 0.45);
+      box-shadow: var(--shadow);
+    }
+    .project-thumb {
+      height: 184px;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-elev);
+    }
+    .project-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .thumb-banner {
+      width: 100%;
+      height: 100%;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #fff;
+    }
+    .thumb-movie { background: linear-gradient(135deg, #0f172a 0%, #991b1b 55%, #e11d48 100%); }
+    .thumb-email { background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 60%, #38bdf8 100%); }
+    .thumb-portfolio { background: linear-gradient(135deg, #1e1b4b 0%, #4338ca 60%, #7c3aed 100%); }
+    .thumb-badge {
+      align-self: flex-start;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.18);
+      backdrop-filter: blur(6px);
+    }
+    .thumb-title { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+
+    .project-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 12px;
+    }
+    .project-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .project-title { font-size: 18px; font-weight: 700; }
+    .project-desc { font-size: 14px; color: var(--muted); flex: 1; }
+    .tech-list { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tech-tag {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .project-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+    }
+    .skill-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .skill-box h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .skill-box h3 i { color: var(--accent); }
+    .skill-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill-pill {
+      font-size: 13px;
+      padding: 5px 11px;
+      border-radius: 8px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.3fr;
+      gap: 36px;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+    }
+    .about-img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      border-radius: 14px;
+    }
+    .about-meta {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 18px 0;
+    }
+    .meta-item {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 10px;
+    }
+    .meta-item span { display: block; font-size: 11.5px; color: var(--muted); }
+    .meta-item strong { font-size: 13.5px; }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+    .contact-card, .contact-form {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px;
+    }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      margin-top: 12px;
+      transition: border-color 0.15s;
+    }
+    .contact-item:hover { border-color: var(--accent); }
+    .contact-item i { font-size: 18px; color: var(--accent); width: 22px; text-align: center; }
+
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 12.5px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+    .form-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+    .form-input:focus { border-color: var(--accent); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      place-items: center;
+      z-index: 1000;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal {
+      width: min(640px, 100%);
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .modal-list { margin: 12px 0 18px 18px; color: var(--muted); }
+    .modal-list li { margin-bottom: 6px; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="#top" class="brand">
+        <span class="brand-dot"></span>
+        <span>Nghiêm Minh</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
       </nav>
-      <button class="theme" aria-label="Change colour theme">◐</button>
-    </header>
-    <main id="main">
-      <!-- Hero section introduces the portfolio and provides the primary call to action. -->
-      <section class="hero">
-        <div class="portfolio-effect-container">
-          <div class="pf-top-badge">
-            <div class="pf-circle-outline"></div>
-            <div class="pf-year-tag">2026</div>
-          </div>
+      <div class="nav-actions">
+        <button type="button" id="themeBtn" class="icon-btn" title="Toggle theme" aria-label="Toggle theme">
+          <i class="fa-solid fa-sun"></i>
+        </button>
+        <a href="https://github.com/Nmijng" target="_blank" rel="noopener" class="btn btn-outline btn-sm">
+          <i class="fa-brands fa-github"></i> GitHub
+        </a>
+      </div>
+    </div>
+  </header>
 
-          <div class="pf-title-wrapper">
-            <h1 class="pf-main-title">Portfolio</h1>
-            <div class="pf-glass-capsule pf-glass-1"></div>
-            <div class="pf-glass-capsule pf-glass-2"></div>
-          </div>
-
-          <div class="pf-bottom-badge">
-            <div class="pf-circle-filled"></div>
-            <div class="pf-name-tag">Huỳnh Thị Nghiêm Minh · GCS240245</div>
-          </div>
-        </div>
-
-        <p class="lead">
-          "I'm Nghiêm Minh, currently studying Information Technology at Greenwich University."
-        </p>
-        <a class="button" href="work.html">View selected work ↗</a>
-        <div class="orbit" aria-hidden="true">
-          <img src='assets/logo.webp' alt="Logo" class="orbit-img" />
-        </div>
-        </section>
-      
-   
-      <!-- Invisible SVG filter used by the decorative glass capsules in the hero. -->
-      <svg width="0" height="0" style="position: absolute; pointer-events: none;">
-        <filter id="grainy-glass">
-          <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" result="noise" />
-          <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.15 0" in="noise"
-            result="coloredNoise" />
-          <feComposite operator="in" in2="SourceGraphic" result="monoNoise" />
-          <feBlend mode="screen" in="SourceGraphic" in2="monoNoise" />
-        </filter>
-      </svg>
-      <section class="split">
-        <!-- Introductory two-column content: decorative label at left and biography summary at right. -->
-        <p class="eyebrow-guides-title">Introduction</p>
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
         <div>
-          <h2>A curious builder with a practical streak.</h2>
-          <p>
-            I enjoy finding the right structure, words and interaction. My focus
-            is on interfaces that remove friction rather than add noise.
-          </p>
-          <a class="link" href="about.html">More about me →</a>
-        </div>
-      </section>
-      <section>
-        <!-- Featured-project grid; data-kind and data-project are consumed by main.js. -->
-        <div class="heading">
-          <div>
-            <p class="eyebrow">A small selection</p>
-            <h2>Featured projects</h2>
+          <div class="status-pill">
+            <span class="status-pulse"></span>
+            IT Student @ University of Greenwich Vietnam • Open to Internships
           </div>
-          <a class="link" href="work.html">All projects →</a>
+          <h1>
+            Building practical <span class="gradient-text">Full-Stack Web</span> &amp; <span class="gradient-text">Python</span> applications.
+          </h1>
+          <p class="hero-desc">
+            Hi, I'm <strong>Huỳnh Thị Nghiêm Minh</strong> (GCS240245). I design and engineer clean, structured software — from 3NF MySQL &amp; PHP web platforms with AI moderation to zero-dependency Python desktop apps and responsive web interfaces.
+          </p>
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">
+              <i class="fa-solid fa-rocket"></i> View All Projects
+            </a>
+            <a href="#contact" class="btn btn-outline">
+              <i class="fa-regular fa-envelope"></i> Contact Me
+            </a>
+          </div>
+          <div class="hero-stats">
+            <div>
+              <div class="stat-num">6</div>
+              <div class="stat-label">Featured Projects</div>
+            </div>
+            <div>
+              <div class="stat-num">3+</div>
+              <div class="stat-label">Live Web Demos</div>
+            </div>
+            <div>
+              <div class="stat-num">PHP · Python · JS</div>
+              <div class="stat-label">Core Stack</div>
+            </div>
+          </div>
         </div>
-        <div class="cards projects floating-projects">
-          <article class="card" data-kind="web">
-            <img
-              src="assets/full screen.png"
-              alt="web design"
-            />
-            <p class="eyebrow">Web design</p>
-            <h3>Facebook UI Redesign</h3>
-            <p>
-              A modern, dark-mode redesign concept for the Facebook Web profile, focusing on a clean sidebar hierarchy and seamless
-              content feeds
-            </p>
-            <button class="link open" data-project="study">
-              Read case study →
-            </button>
-          </article>
-          <article class="card" data-kind="ui">
-            <img
-              src="assets/Picture1.png"
-              alt="Student Grade Management Application"
-            />
-            <p class="eyebrow">Web application · JS & DOM</p>
-            <h3>Student Grade Management</h3>
-            <p>
-              An interactive academic dashboard for calculating student GPAs, classifying performance, and dynamic data
-              visualization.
-            </p>
-            <button class="link open" data-project="grade">
-              Read case study →
-            </button>
-          </article>
-          <article class="card orange" data-kind="web">
-            <img src="assets/temp.png" alt="Temperature Converter Interface"
-              style="object-fit: contain; object-position: center; background-color: #ffffff;" />
-            <p class="eyebrow">Web Application · JS & DOM</p>
-            <h3>Temperature Converter</h3>
-            <p>
-              A functional web utility for converting temperatures between Fahrenheit and Celsius using JavaScript DOM logic.
-            </p>
-            <button class="link open" data-project="daily">
-              Read case study →
-            </button>
-          </article>
+
+        <div class="hero-card">
+          <div class="hero-avatar-wrap">
+            <img src="assets/beach 2.jpg" alt="Huỳnh Thị Nghiêm Minh" class="hero-avatar" />
+            <div>
+              <div style="font-weight:700;font-size:16px;">Huỳnh Thị Nghiêm Minh</div>
+              <div style="font-size:13px;color:var(--muted);">Information Technology • Greenwich VN</div>
+            </div>
+          </div>
+          <pre class="code-snippet"><code><span class="code-key">const</span> developer = {
+  name: <span class="code-str">"Huỳnh Thị Nghiêm Minh"</span>,
+  focus: [<span class="code-str">"Full-Stack Web"</span>, <span class="code-str">"Python OOP"</span>, <span class="code-str">"UI/UX"</span>],
+  databases: [<span class="code-str">"MySQL (3NF)"</span>, <span class="code-str">"PDO"</span>, <span class="code-str">"CSV Atomic"</span>],
+  github: <span class="code-str">"github.com/Nmijng"</span>
+};</code></pre>
         </div>
-      </section>
-      <section class="callout">
-        <!-- Full-width callout directs visitors to the educational-journey page. -->
-        <p class="eyebrow">Currently learning</p>
-        <h2>
-          Better JavaScript, inclusive design and the art of asking useful
-          questions.
-        </h2>
-        <a class="button light" href="journey.html">See my journey ↗</a>
-      </section>
-      <!-- Shared modal; JavaScript fills it with the selected project case study. -->
-      <dialog>
-        <button class="close" aria-label="Close">×</button>
-        <div class="dialog-content"></div>
-      </dialog>
-      
-    
-    </main>
-    <footer>
-      <!-- Shared footer contains copyright, attribution, and an in-page return link. -->
-      <span>© 2026 Minh Nghiem</span><span>Designed and coded with care.</span
-      ><a href="#main">Back to top ↑</a>
-    </footer>
-  </body>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="block">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Selected Work</div>
+            <h2 class="section-title">All Projects &amp; Live Demos</h2>
+          </div>
+          <div class="filter-tabs" id="filterTabs">
+            <button type="button" class="filter-tab active" data-filter="all">All (6)</button>
+            <button type="button" class="filter-tab" data-filter="fullstack">Full-Stack</button>
+            <button type="button" class="filter-tab" data-filter="python">Python</button>
+            <button type="button" class="filter-tab" data-filter="frontend">Frontend &amp; UI</button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="block">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Capabilities</div>
+            <h2 class="section-title">Technical Skills</h2>
+          </div>
+        </div>
+        <div class="skills-grid">
+          <div class="skill-box">
+            <h3><i class="fa-solid fa-code"></i> Languages</h3>
+            <div class="skill-pills">
+              <span class="skill-pill">PHP 8+</span>
+              <span class="skill-pill">Python 3</span>
+              <span class="skill-pill">JavaScript (ES6+)</span>
+              <span class="skill-pill">HTML5</span>
+              <span class="skill-pill">CSS3</span>
+              <span class="skill-pill">SQL</span>
+            </div>
+          </div>
+          <div class="skill-box">
+            <h3><i class="fa-solid fa-database"></i> Backend &amp; Architecture</h3>
+            <div class="skill-pills">
+              <span class="skill-pill">MySQL / MariaDB (3NF)</span>
+              <span class="skill-pill">PDO Prepared Statements</span>
+              <span class="skill-pill">MVC Pattern</span>
+              <span class="skill-pill">OOP &amp; Polymorphism</span>
+              <span class="skill-pill">SMTP Socket Mailing</span>
+              <span class="skill-pill">Tkinter GUI</span>
+            </div>
+          </div>
+          <div class="skill-box">
+            <h3><i class="fa-solid fa-wrench"></i> Tools &amp; Quality</h3>
+            <div class="skill-pills">
+              <span class="skill-pill">Git &amp; GitHub</span>
+              <span class="skill-pill">GitHub Pages</span>
+              <span class="skill-pill">XAMPP</span>
+              <span class="skill-pill">Unit &amp; Integration Testing</span>
+              <span class="skill-pill">Responsive UI Design</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="block">
+      <div class="container">
+        <div class="about-grid">
+          <img src="assets/beach 2.jpg" alt="Portrait of Huỳnh Thị Nghiêm Minh" class="about-img" />
+          <div>
+            <div class="eyebrow">About Me</div>
+            <h2 class="section-title" style="margin-bottom:12px;">Clarity, reliability, and hands-on engineering.</h2>
+            <p style="color:var(--muted);margin-bottom:12px;">
+              I'm an Information Technology student at <strong>The University of Greenwich (Vietnam)</strong> focused on Software Development, Web Technologies, and Object-Oriented Programming.
+            </p>
+            <p style="color:var(--muted);">
+              I enjoy turning coursework and real-world ideas into polished, testable software — from normalized relational databases and AI-assisted content moderation to clean user interfaces.
+            </p>
+            <div class="about-meta">
+              <div class="meta-item">
+                <span>Full Name</span>
+                <strong>Huỳnh Thị Nghiêm Minh</strong>
+              </div>
+              <div class="meta-item">
+                <span>Student ID</span>
+                <strong>GCS240245</strong>
+              </div>
+              <div class="meta-item">
+                <span>University</span>
+                <strong>Greenwich Vietnam</strong>
+              </div>
+              <div class="meta-item">
+                <span>Focus</span>
+                <strong>Full-Stack &amp; Software Dev</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="block">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Get In Touch</div>
+            <h2 class="section-title">Contact &amp; Links</h2>
+          </div>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3 style="margin-bottom:8px;">Let's connect</h3>
+            <p style="color:var(--muted);font-size:14px;margin-bottom:16px;">
+              Open to internship opportunities, collaborative software projects, and technical discussions.
+            </p>
+            <a href="mailto:hm7693d@gre.ac.uk" class="contact-item">
+              <i class="fa-solid fa-envelope"></i>
+              <div>
+                <div style="font-size:12px;color:var(--muted);">Email</div>
+                <div style="font-weight:600;">hm7693d@gre.ac.uk</div>
+              </div>
+            </a>
+            <a href="https://github.com/Nmijng" target="_blank" rel="noopener" class="contact-item">
+              <i class="fa-brands fa-github"></i>
+              <div>
+                <div style="font-size:12px;color:var(--muted);">GitHub</div>
+                <div style="font-weight:600;">github.com/Nmijng</div>
+              </div>
+            </a>
+            <a href="https://www.instagram.com/nmjing_/" target="_blank" rel="noopener" class="contact-item">
+              <i class="fa-brands fa-instagram"></i>
+              <div>
+                <div style="font-size:12px;color:var(--muted);">Instagram</div>
+                <div style="font-weight:600;">@nmjing_</div>
+              </div>
+            </a>
+          </div>
+
+          <form class="contact-form" id="contactForm">
+            <h3 style="margin-bottom:14px;">Send a quick message</h3>
+            <div class="form-group">
+              <label for="cName">Your Name</label>
+              <input type="text" id="cName" class="form-input" placeholder="Recruiter / Collaborator name" required />
+            </div>
+            <div class="form-group">
+              <label for="cEmail">Email</label>
+              <input type="email" id="cEmail" class="form-input" placeholder="you@company.com" required />
+            </div>
+            <div class="form-group">
+              <label for="cMsg">Message</label>
+              <textarea id="cMsg" class="form-input" rows="4" placeholder="Write your message..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">
+              <i class="fa-solid fa-paper-plane"></i> Send Message
+            </button>
+            <div id="contactStatus" style="margin-top:10px;font-size:13px;color:var(--success);"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 Huỳnh Thị Nghiêm Minh — Built for clarity &amp; impact.</span>
+      <a href="#top" style="color:var(--accent);font-weight:600;">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Case Study Modal -->
+  <div class="modal-backdrop" id="projectModal">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <div class="eyebrow" id="mCategory"></div>
+          <h2 id="mTitle" style="font-size:22px;"></h2>
+        </div>
+        <button type="button" id="mClose" class="icon-btn" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <p id="mDesc" style="color:var(--muted);margin-bottom:14px;"></p>
+      <div class="tech-list" id="mTech" style="margin-bottom:16px;"></div>
+      <h4 style="font-size:14px;margin-bottom:6px;">Key Engineering Highlights</h4>
+      <ul class="modal-list" id="mHighlights"></ul>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--border);" id="mLinks"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const PROJECTS = [
+        {
+          id: 'movie-review',
+          category: 'fullstack',
+          categoryLabel: 'Full-Stack Web • PHP & MySQL',
+          title: 'MovieReview Platform',
+          summary: 'Full-stack movie discovery, review, and community moderation platform with a 14-table 3NF MySQL database, AI + regex content triage, and zero-dependency SMTP mailing.',
+          tech: ['PHP 8+', 'MySQL (3NF)', 'PDO', 'JavaScript', 'AI Moderation', 'SMTP'],
+          thumbType: 'banner',
+          thumbClass: 'thumb-movie',
+          thumbBadge: 'COMP1841 Flagship',
+          thumbTitle: '🎬 MovieReview',
+          liveUrl: 'https://nmijng.github.io/Movie-Review/',
+          repoUrl: 'https://github.com/Nmijng/Movie-Review',
+          highlights: [
+            'Normalized 14-table 3NF MySQL schema with PDO prepared statements against SQL injection.',
+            '3-tier hybrid moderation pipeline (Regex blocklist → Gemini AI scoring → Offline heuristic fallback).',
+            'Role-based authentication, Favorites & Watchlist, threaded review comments, and Admin suite.',
+            'Built-in PHP socket SMTP client supporting Gmail STARTTLS/SSL without external libraries.'
+          ]
+        },
+        {
+          id: 'email-manager',
+          category: 'python',
+          categoryLabel: 'Python OOP • Desktop & Web Preview',
+          title: 'Email Manager',
+          summary: 'Gmail-inspired Python Tkinter desktop email client built strictly with the Python standard library, featuring Light/Dark themes, atomic CSV persistence, and unit tests.',
+          tech: ['Python 3', 'Tkinter', 'OOP', 'CSV Atomic Save', 'Unit Testing'],
+          thumbType: 'banner',
+          thumbClass: 'thumb-email',
+          thumbBadge: 'COMP1752 Coursework',
+          thumbTitle: '✉️ Email Manager',
+          liveUrl: 'https://nmijng.github.io/Email-manager/',
+          repoUrl: 'https://github.com/Nmijng/Email-manager',
+          highlights: [
+            'Zero external dependencies — engineered purely with Python standard library modules.',
+            'Centralized theme system (theme.py) with Light/Dark palettes and deterministic label colors.',
+            'Atomic CSV write pattern (temp file + os.replace) and multi-instance lock guard to prevent data loss.',
+            'Includes interactive browser preview hosted on GitHub Pages.'
+          ]
+        },
+        {
+          id: 'facebook-redesign',
+          category: 'frontend',
+          categoryLabel: 'UI/UX & Frontend',
+          title: 'Facebook UI Redesign',
+          summary: 'Modern dark-mode redesign concept for the Facebook Web profile, focusing on cleaner sidebar hierarchy, visual breathing room, and scannable content feeds.',
+          tech: ['HTML5', 'CSS3', 'Dark Mode UI', 'Layout Systems'],
+          thumbType: 'image',
+          image: 'assets/full screen.png',
+          liveUrl: '',
+          repoUrl: 'https://github.com/Nmijng/facebook-ui-redesign',
+          highlights: [
+            'Restructured navigation and profile feed hierarchy to reduce visual clutter.',
+            'Consistent dark-mode surface elevation and contrast tokens.',
+            'Responsive layout built with clean semantic HTML and modern CSS.'
+          ]
+        },
+        {
+          id: 'student-grade',
+          category: 'frontend',
+          categoryLabel: 'Web App • JS & DOM',
+          title: 'Student Grade Management',
+          summary: 'Interactive academic dashboard for calculating student GPAs, classifying academic performance, and visualizing grade distributions dynamically in the browser.',
+          tech: ['JavaScript', 'DOM Manipulation', 'HTML5', 'CSS3'],
+          thumbType: 'image',
+          image: 'assets/Picture1.png',
+          liveUrl: 'work.html',
+          repoUrl: 'https://github.com/Nmijng/Portfolio-homework',
+          highlights: [
+            'Real-time GPA calculation and automatic performance classification.',
+            'Dynamic DOM table updates and input validation.',
+            'Clean dashboard layout designed for quick academic review.'
+          ]
+        },
+        {
+          id: 'temp-converter',
+          category: 'frontend',
+          categoryLabel: 'Web Utility • JS & DOM',
+          title: 'Temperature Converter',
+          summary: 'Responsive web utility for instant bi-directional conversion between Fahrenheit and Celsius with clean validation and accessible UI feedback.',
+          tech: ['JavaScript', 'HTML5', 'CSS3', 'DOM Events'],
+          thumbType: 'image',
+          image: 'assets/temp.png',
+          liveUrl: 'https://nmijng.github.io/Portfolio-homework/',
+          repoUrl: 'https://github.com/Nmijng/Portfolio-homework',
+          highlights: [
+            'Instant conversion with real-time DOM event handling.',
+            'Input validation and clear error/result state presentation.'
+          ]
+        },
+        {
+          id: 'portfolio-v1',
+          category: 'frontend',
+          categoryLabel: 'Web Foundations • COMP1589',
+          title: 'Portfolio & Web Foundations',
+          summary: 'Multi-page personal portfolio and coursework showcase featuring custom CSS design, interactive gallery, particle effects, and accessibility-first navigation.',
+          tech: ['HTML5', 'CSS3', 'Vanilla JS', 'GitHub Pages'],
+          thumbType: 'banner',
+          thumbClass: 'thumb-portfolio',
+          thumbBadge: 'COMP1589',
+          thumbTitle: '🌐 Portfolio Web',
+          liveUrl: 'https://nmijng.github.io/Portfolio/',
+          repoUrl: 'https://github.com/Nmijng/Portfolio',
+          highlights: [
+            'Semantic multi-page structure with skip links and keyboard-accessible dialogs.',
+            'Custom CSS animations, light/dark theme toggle, and responsive layout.'
+          ]
+        }
+      ];
+
+      const grid = document.getElementById('projectsGrid');
+      const tabs = document.querySelectorAll('.filter-tab');
+
+      function renderProjects(filter) {
+        const list = filter === 'all' ? PROJECTS : PROJECTS.filter(p => p.category === filter);
+        grid.innerHTML = list.map(p => {
+          const thumbHtml = p.thumbType === 'image'
+            ? `<img src="${p.image}" alt="${p.title}" loading="lazy" />`
+            : `<div class="thumb-banner ${p.thumbClass}">
+                 <span class="thumb-badge">${p.thumbBadge}</span>
+                 <div class="thumb-title">${p.thumbTitle}</div>
+               </div>`;
+
+          const liveBtn = p.liveUrl
+            ? `<a href="${p.liveUrl}" target="_blank" rel="noopener" class="btn btn-primary btn-sm"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a>`
+            : '';
+
+          return `
+            <article class="project-card">
+              <div class="project-thumb">${thumbHtml}</div>
+              <div class="project-body">
+                <div class="eyebrow" style="margin-bottom:0;">${p.categoryLabel}</div>
+                <div class="project-title-row">
+                  <h3 class="project-title">${p.title}</h3>
+                </div>
+                <p class="project-desc">${p.summary}</p>
+                <div class="tech-list">
+                  ${p.tech.map(t => `<span class="tech-tag">${t}</span>`).join('')}
+                </div>
+                <div class="project-actions">
+                  ${liveBtn}
+                  <a href="${p.repoUrl}" target="_blank" rel="noopener" class="btn btn-outline btn-sm"><i class="fa-brands fa-github"></i> Code</a>
+                  <button type="button" class="btn btn-outline btn-sm" data-open="${p.id}">Details</button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('[data-open]').forEach(btn => {
+          btn.addEventListener('click', () => openModal(btn.dataset.open));
+        });
+      }
+
+      const modal = document.getElementById('projectModal');
+      function openModal(id) {
+        const p = PROJECTS.find(x => x.id === id);
+        if (!p) return;
+        document.getElementById('mCategory').textContent = p.categoryLabel;
+        document.getElementById('mTitle').textContent = p.title;
+        document.getElementById('mDesc').textContent = p.summary;
+        document.getElementById('mTech').innerHTML = p.tech.map(t => `<span class="tech-tag">${t}</span>`).join('');
+        document.getElementById('mHighlights').innerHTML = p.highlights.map(h => `<li>${h}</li>`).join('');
+        document.getElementById('mLinks').innerHTML = `
+          ${p.liveUrl ? `<a href="${p.liveUrl}" target="_blank" rel="noopener" class="btn btn-primary btn-sm"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open Live Demo</a>` : ''}
+          <a href="${p.repoUrl}" target="_blank" rel="noopener" class="btn btn-outline btn-sm"><i class="fa-brands fa-github"></i> View Repository</a>
+        `;
+        modal.classList.add('open');
+      }
+
+      document.getElementById('mClose').addEventListener('click', () => modal.classList.remove('open'));
+      modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          tabs.forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          renderProjects(tab.dataset.filter);
+        });
+      });
+
+      // Theme toggle
+      const themeBtn = document.getElementById('themeBtn');
+      function setTheme(t) {
+        document.documentElement.setAttribute('data-theme', t);
+        themeBtn.querySelector('i').className = t === 'light' ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
+        try { localStorage.setItem('pf_theme', t); } catch (e) {}
+      }
+      themeBtn.addEventListener('click', () => {
+        const cur = document.documentElement.getAttribute('data-theme');
+        setTheme(cur === 'light' ? 'dark' : 'light');
+      });
+      try {
+        const saved = localStorage.getItem('pf_theme');
+        if (saved === 'light' || saved === 'dark') setTheme(saved);
+      } catch (e) {}
+
+      // Contact form demo feedback
+      document.getElementById('contactForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('cName').value.trim();
+        document.getElementById('contactStatus').textContent =
+          `Thanks ${name || 'there'}! For direct contact, please email hm7693d@gre.ac.uk.`;
+        e.target.reset();
+      });
+
+      renderProjects('all');
+    })();
+  </script>
+</body>
 </html>
