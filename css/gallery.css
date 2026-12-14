@@ -1,0 +1,95 @@
+/*
+   Supplementary styles used only by notes.html.
+   The gallery grid gives each card 3D perspective; .card-inner rotates between
+   the front image and the descriptive back face. gallery.js adds .is-flipped for
+   click and keyboard interaction, and the media queries reduce the column count.
+*/
+/* =========================================================
+   Gallery page (notes.html)
+   ========================================================= */
+.particles-canvas {
+  /* Fixed, non-clickable canvas sits behind the page content as a decorative background. */
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  opacity: 0.5;
+}
+
+.gallery {
+  /* Four-column grid with perspective so child cards can perform a 3D flip. */
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px;
+  perspective: 1200px;
+}
+
+.gallery-card {
+  aspect-ratio: 3/4; border-radius: var(--radius); overflow: hidden;
+  cursor: pointer;
+}
+.card-inner {
+  /* Preserves the two faces in 3D and animates rotation when a card is flipped. */
+  position: relative; width: 100%; height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.6s var(--ease);
+}
+.gallery-card:hover .card-inner,
+.gallery-card:focus-within .card-inner,
+.gallery-card.is-flipped .card-inner { transform: rotateY(180deg); }
+.gallery-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+.card-front, .card-back {
+  /* Both faces occupy the same space; the rear face is hidden until rotation. */
+  position: absolute; inset: 0;
+  backface-visibility: hidden;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+}
+.card-front { background: var(--surface-2); }
+.card-front img {
+  width: 100%; height: 100%; object-fit: cover;
+}
+.card-overlay {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 18px 16px 16px;
+  background: linear-gradient(180deg, transparent, rgba(6, 10, 14, 0.88) 55%);
+  color: #fff;
+}
+.card-tag {
+  font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+  text-transform: uppercase; opacity: 0.8;
+}
+.card-overlay h3 { font-size: 1.05rem; margin-top: 6px; color: #fff; }
+
+.card-back {
+  /* Rotate the back panel so it faces the visitor after the parent flips 180 degrees. */
+  transform: rotateY(180deg);
+  background: var(--surface);
+  padding: 24px; display: flex; flex-direction: column;
+}
+.card-back h3 { font-size: 1.1rem; margin-bottom: 12px; }
+.card-back p { color: var(--text-dim); font-size: 0.92rem; flex: 1; }
+.card-meta {
+  font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent);
+  margin-top: 12px;
+}
+
+.add-card {
+  /* Dashed placeholder card acts as the visual trigger for the hidden image picker. */
+  border: 1.5px dashed var(--line-strong);
+  border-radius: var(--radius);
+  display: flex; align-items: center; justify-content: center;
+  padding: 0; color: inherit;
+  transition: border-color 0.2s var(--ease), background 0.2s var(--ease);
+}
+.add-card:hover { border-color: var(--accent); background: var(--surface); }
+.add-content { display: flex; flex-direction: column; align-items: center; gap: 10px; color: var(--text-faint); }
+.add-card:hover .add-content { color: var(--accent); }
+.plus { font-size: 2.2rem; line-height: 1; font-weight: 300; }
+.add-text {
+  font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase;
+}
+
+@media (max-width: 980px) {
+  /* Reduce the grid to two columns on tablets for readable card widths. */
+  .gallery { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .gallery { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,214 @@
+﻿<!doctype html>
+<!--
+  Gallery page: displays flip-card memories and lets a visitor add a local image.
+  gallery.js controls card interaction and uploads, particles.js draws the optional
+  canvas background, and gallery.css contains the card-specific presentation rules.
+-->
+<html lang="en">
+  <head>
+    <!-- Gallery-specific CSS and scripts add the flip cards, upload feature, and canvas background. -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="Minh Nghiem professional portfolio" />
+    <title>Gallery | Minh Nhiem</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/gallery.css" />
+    <script src="js/main.js" defer></script>
+    <script src="js/particles.js" defer></script>
+    <script src="js/gallery.js" defer></script>
+  </head>
+  <body>
+    <!-- Canvas used as a non-interactive animated particle background. -->
+    <canvas id="particles" class="particles-canvas"></canvas>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <a class="brand" href="index.html">MN<span>.</span></a
+      ><button class="menu" aria-expanded="false">Menu</button>
+      <nav>
+        <a href="index.html">Home</a><a href="about.html">About</a
+        ><a href="work.html">Work</a><a href="journey.html">Journey</a
+        ><a href="notes.html">Gallery</a><a href="contact.html">Contact</a>
+      </nav>
+      <button class="theme" aria-label="Change colour theme">◐</button>
+    </header>
+    <main id="main">
+      <section class="page-title">
+        <h1>Personal Moments, Life & Moments</h1>
+        <p class="lead" >
+          Hover over any card to see the story behind it.
+        </p>
+      </section>
+
+      <!-- Interactive Gallery -->
+      <!-- Each focusable card contains a front image and a back panel revealed by CSS/JavaScript. -->
+      <section class="gallery" id="galleryGrid">
+        <!-- Card 1 -->
+        <div class="gallery-card" data-category="study" tabindex="0" role="button" aria-label="Show Library Sessions details">
+          <div class="card-inner">
+            <div class="card-front">
+              <img src="assets/dalt.jpg" alt="Study session" />
+              <div class="card-overlay">
+                <span class="card-tag">Personal · 2025</span>
+                <h3>My trip</h3>
+              </div>
+            </div>
+            <div class="card-back">
+              <h3>My trip</h3>
+              <p>Exploring the beauty of Dalat, where nature and tranquility meet.</p>
+              <span class="card-meta">Dalat</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="gallery-card" data-category="project" tabindex="0" role="button" aria-label="Show Case Study Layout details">
+          <div class="card-inner">
+            <div class="card-front">
+              <img src="assets/casestudy_temp.jpg" alt="Case study" />
+              <div class="card-overlay">
+                <span class="card-tag">Project · 2025</span>
+                <h3>Case Study Layout</h3>
+              </div>
+            </div>
+            <div class="card-back">
+              <h3>Case Study Layout</h3>
+              <p>Designing a clean case study presentation that balances visual hierarchy with readable content flow.</p>
+              <span class="card-meta">Figma · CSS</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="gallery-card" data-category="personal" tabindex="0" role="button" aria-label="Show Evening Walk details">
+          <div class="card-inner">
+            <div class="card-front">
+              <img src="assets/city.jpg" alt="Cityscape" />
+              <div class="card-overlay">
+                <span class="card-tag">Personal · 2024</span>
+                <h3>Evening Walk</h3>
+              </div>
+            </div>
+            <div class="card-back">
+              <h3>Evening Walk</h3>
+              <p>The city lights after a long day of coding — sometimes the best debugging happens when you step away from the screen.</p>
+              <span class="card-meta">Photography</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="gallery-card" data-category="study" tabindex="0" role="button" aria-label="Show Code Workspace details">
+          <div class="card-inner">
+            <div class="card-front">
+              <img src="assets/f9.jpg" alt="Code workspace" />
+              <div class="card-overlay">
+                <span class="card-tag">Friends</span>
+                <h3>Friends</h3>
+              </div>
+            </div>
+            <div class="card-back">
+              <h3>My friends</h3>
+              <p>A true friend who makes the bad times good and the good times unforgettable.</p>
+              <span class="card-meta">My life</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="gallery-card" data-category="project" tabindex="0" role="button" aria-label="Show Portfolio Draft details">
+          <div class="card-inner">
+            <div class="card-front">
+              <img src="assets/ptb.jpg" alt="Photoboth" />
+              <div class="card-overlay">
+                <span class="card-tag">Photoboth</span>
+                <h3>Capture momment</h3>
+              </div>
+            </div>
+            <div class="card-back">
+              <h3>Capture momment</h3>
+              <p>Moments fade, but memories remain.</p>
+              <span class="card-meta">Design · HTML</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="gallery-card" data-category="personal" tabindex="0" role="button" aria-label="Show Portrait details">
+          <div class="card-inner">
+            <div class="card-front">
+              <img src="assets/beach 2.jpg" alt="Portrait" />
+              <div class="card-overlay">
+                <span class="card-tag">Personal · 2025</span>
+                <h3>Portrait</h3>
+              </div>
+            </div>
+            <div class="card-back">
+              <h3>Portrait</h3>
+              <p>A moment captured — thinking about the next project, the next challenge, the next line of code that changes everything.</p>
+              <span class="card-meta">Photography</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 7 -->
+        <div class="gallery-card" data-category="study" tabindex="0" role="button" aria-label="Show Full Screen Concept details">
+          <div class="card-inner">
+            <div class="card-front">
+              <img src="assets/full screen.png" alt="Full screen design" />
+              <div class="card-overlay">
+                <span class="card-tag">Study · 2025</span>
+                <h3>Full Screen Concept</h3>
+              </div>
+            </div>
+            <div class="card-back">
+              <h3>Full Screen Concept</h3>
+              <p>Exploring immersive full-screen layouts — where every pixel matters and whitespace becomes a design element.</p>
+              <span class="card-meta">CSS · Animation</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 8 -->
+        <div class="gallery-card" data-category="project" tabindex="0" role="button" aria-label="Show Logo Design details">
+          <div class="card-inner">
+            <div class="card-front">
+              <img src="assets/logo.webp" alt="Logo design" />
+              <div class="card-overlay">
+                <span class="card-tag">Project · 2025</span>
+                <h3>Logo Design</h3>
+              </div>
+            </div>
+            <div class="card-back">
+              <h3>Logo Design</h3>
+              <p>The logo representing the University of Greenwich.</p>
+              <span class="card-meta">Logo · Greenwich University</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Add Card -->
+        <!-- This visible button triggers the hidden file input; the chosen image becomes a new local card. -->
+        <button class="gallery-card add-card" id="addCard" type="button" aria-label="Add a photo to the gallery">
+          <div class="card-inner">
+            <div class="card-front">
+              <div class="add-content">
+                <span class="plus">+</span>
+                <span class="add-text">Add your photo</span>
+              </div>
+            </div>
+          </div>
+        </button>
+        <input id="photoInput" type="file" accept="image/*" hidden />
+      </section>
+
+      <!-- Particles canvas -->
+      <!-- A second canvas element reserved for the particle background within the main content. -->
+      <canvas id="particles" class="particles-canvas"></canvas>
+    </main>
+    <footer>
+      <!-- Common footer closing the gallery page and linking back to its main content. -->
+      <span>© 2026 Minh Nghiem</span><span>Designed and coded with care.</span
+      ><a href="#main">Back to top ↑</a>
+    </footer>
+  </body>
+</html>
