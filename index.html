@@ -990,13 +990,18 @@
         if (saved === 'light' || saved === 'dark') setTheme(saved);
       } catch (e) {}
 
-      // Contact form demo feedback
+      // Contact form: open direct mailto link with pre-filled subject & body
       document.getElementById('contactForm').addEventListener('submit', e => {
         e.preventDefault();
         const name = document.getElementById('cName').value.trim();
-        document.getElementById('contactStatus').textContent =
-          `Thanks ${name || 'there'}! For direct contact, please email hm7693d@gre.ac.uk.`;
-        e.target.reset();
+        const email = document.getElementById('cEmail').value.trim();
+        const msg = document.getElementById('cMsg').value.trim();
+        const subject = encodeURIComponent(`[Portfolio Contact] Message from ${name || 'Visitor'}`);
+        const body = encodeURIComponent(`From: ${name}\nEmail: ${email}\n\n${msg}`);
+        const mailtoUrl = `mailto:hm7693d@gre.ac.uk?subject=${subject}&body=${body}`;
+        const statusEl = document.getElementById('contactStatus');
+        statusEl.innerHTML = `Opening your email app... Or click directly: <a href="${mailtoUrl}" style="color:var(--accent);text-decoration:underline;font-weight:600;">hm7693d@gre.ac.uk</a>`;
+        window.location.href = mailtoUrl;
       });
 
       renderProjects('all');
